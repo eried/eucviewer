@@ -443,6 +443,15 @@ body.src-modal-open #upload-box #source-instructions { pointer-events: auto; }
     text-align: left;
 }
 #demo-files .recent-file-load { width: 100%; }
+#demo-files {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#demo-files.shown { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    #demo-files { transform: none; transition: opacity 0.3s linear; }
+}
 .demo-note {
     margin: 0.4rem 0 0.2rem;
     color: #9ab8c0;

@@ -1502,7 +1502,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const hint = document.getElementById("upload-hint");
       if (hint) hint.classList.add("hidden");
       if (recentUi && recentUi.section) recentUi.section.classList.add("hidden");
-      if (recentUi && recentUi.demo) recentUi.demo.classList.add("hidden");
+      hideDemoCard();
       progressArea.classList.remove("hidden");
       // Only zero the bar when there's no upstream pre-fetch already
       // showing partial progress; otherwise resume from progressStart.
@@ -1671,18 +1671,54 @@ document.addEventListener("DOMContentLoaded", function () {
       return false;
     }
   }
+  // The card waits a few seconds so it doesn't crowd the first look, and
+  // while a file picker or a source dialog is open; cancelling one is not
+  // using the viewer, so it still comes once they close.
+  const DEMO_DELAY_MS = 6000;
+  let demoTimer = 0, pickerOpen = false;
+  function hideDemoCard() {
+    clearTimeout(demoTimer);
+    demoTimer = 0;
+    if (!recentUi || !recentUi.demo) return;
+    recentUi.demo.classList.remove("shown");
+    recentUi.demo.classList.add("hidden");
+  }
+  function demoBusy() {
+    return pickerOpen || document.body.classList.contains("src-modal-open")
+      || !progressArea.classList.contains("hidden") || overlay.classList.contains("hidden");
+  }
   function renderDemoCard() {
     if (!recentUi || !recentUi.demo) return;
-    const show = !recentUi.list.children.length && isFirstVisit() && progressArea.classList.contains("hidden");
-    recentUi.demo.classList.toggle("hidden", !show);
+    const card = recentUi.demo;
+    if (recentUi.list.children.length || !isFirstVisit()) { hideDemoCard(); return; }
+    if (card.classList.contains("shown") || demoTimer) return;
+    demoTimer = setTimeout(() => {
+      demoTimer = 0;
+      if (demoBusy() || recentUi.list.children.length || !isFirstVisit()) return;
+      card.classList.remove("hidden");
+      void card.offsetWidth; // start the fade from the hidden state
+      card.classList.add("shown");
+    }, Math.max(300, DEMO_DELAY_MS - performance.now()));
   }
-  // Doing anything on the start screen besides the demo counts as using it.
+  fileInput.addEventListener("click", () => { pickerOpen = true; });
+  const pickerClosed = () => {
+    if (!pickerOpen) return;
+    pickerOpen = false;
+    renderDemoCard();
+  };
+  fileInput.addEventListener("cancel", pickerClosed);
+  fileInput.addEventListener("change", pickerClosed);
+  window.addEventListener("focus", pickerClosed);
+  new MutationObserver(() => {
+    if (!document.body.classList.contains("src-modal-open")) renderDemoCard();
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  // Opening the settings counts as using the viewer; a picker or dialog
+  // closed without loading anything does not.
   document.addEventListener("click", (e) => {
-    const hit = e.target.closest && e.target.closest("#upload-label, .hint-source, #map-controls, #dropbox-split");
-    if (hit) demoFlag(SEEN_KEY, "1");
+    if (e.target.closest && e.target.closest("#map-controls")) demoFlag(SEEN_KEY, "1");
   }, true);
   async function loadDemo() {
-    recentUi.demo.classList.add("hidden");
+    hideDemoCard();
     try {
       const res = await fetch("static/demo/demo.dbb?v=1");
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1962,7 +1998,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      recentUi.demo.classList.add("hidden");
+      hideDemoCard();
       recentUi.section.classList.remove("hidden");
       recentUi.empty.classList.add("hidden");
       recentUi.list.classList.remove("hidden");
@@ -6418,7 +6454,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const hint = document.getElementById("upload-hint");
     if (hint) hint.classList.add("hidden");
     if (recentUi && recentUi.section) recentUi.section.classList.add("hidden");
-    if (recentUi && recentUi.demo) recentUi.demo.classList.add("hidden");
+    hideDemoCard();
     progressArea.classList.remove("hidden");
     progressText.classList.remove("error");
     progressText.textContent = i18n("Fetching trip…");
