@@ -1189,6 +1189,5 @@ window.EUC_I18N_DICT = {
 "Re-upload all {n}|few": "Nahrať znova všetky {n}",
 "Try it": "Vyskúšajte",
 "Demo rides": "Ukážkové jazdy",
-"{n} made-up trips in Barcelona": "{n} vymyslených jázd v Barcelone",
-"Made-up demo rides": "Vymyslené ukážkové jazdy"
+"{n} trips in Barcelona": "{n} jázd v Barcelone"
 };

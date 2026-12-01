@@ -1158,6 +1158,5 @@ window.EUC_I18N_DICT = {
 "🔒 from route": "🔒 ルートから",
 "Try it": "試してみる",
 "Demo rides": "デモ走行",
-"{n} made-up trips in Barcelona": "バルセロナの架空の走行 {n} 件",
-"Made-up demo rides": "架空のデモ走行"
+"{n} trips in Barcelona": "バルセロナの走行 {n} 件"
 };

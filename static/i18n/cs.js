@@ -1176,6 +1176,5 @@ window.EUC_I18N_DICT = {
 "Trip loaded: {name} (+{n} more ignored)|few": "Jízda načtena: {name} (další {n} ignorovány)",
 "Try it": "Vyzkoušejte",
 "Demo rides": "Ukázkové jízdy",
-"{n} made-up trips in Barcelona": "{n} smyšlených jízd v Barceloně",
-"Made-up demo rides": "Smyšlené ukázkové jízdy"
+"{n} trips in Barcelona": "{n} jízd v Barceloně"
 };

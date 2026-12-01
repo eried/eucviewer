@@ -1158,6 +1158,5 @@ window.EUC_I18N_DICT = {
 "🔒 from route": "🔒 útvonalból",
 "Try it": "Próbálja ki",
 "Demo rides": "Bemutató utak",
-"{n} made-up trips in Barcelona": "{n} kitalált út Barcelonában",
-"Made-up demo rides": "Kitalált bemutató utak"
+"{n} trips in Barcelona": "{n} út Barcelonában"
 };

@@ -1198,6 +1198,5 @@ window.EUC_I18N_DICT = {
 "{n} trips · {samples} comparable samples · {spikes} spikes|many": "{n} de curse · {samples} eșantioane comparabile · {spikes} vârfuri",
 "Try it": "Încercați",
 "Demo rides": "Curse demo",
-"{n} made-up trips in Barcelona": "{n} de curse inventate în Barcelona",
-"Made-up demo rides": "Curse demo inventate"
+"{n} trips in Barcelona": "{n} de curse în Barcelona"
 };

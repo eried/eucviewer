@@ -1158,6 +1158,5 @@ window.EUC_I18N_DICT = {
 "🔒 from route": "🔒 de la ruta",
 "Try it": "Pruébalo",
 "Demo rides": "Viajes de demostración",
-"{n} made-up trips in Barcelona": "{n} viajes inventados en Barcelona",
-"Made-up demo rides": "Viajes de demostración inventados"
+"{n} trips in Barcelona": "{n} viajes en Barcelona"
 };

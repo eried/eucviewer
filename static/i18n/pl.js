@@ -1170,6 +1170,5 @@ window.EUC_I18N_DICT = {
 "VBO loaded: {n} rows, {dur}, GPS track|few": "Wczytano VBO: {n} wiersze, {dur}, ślad GPS",
 "Try it": "Wypróbuj",
 "Demo rides": "Przejazdy demo",
-"{n} made-up trips in Barcelona": "{n} zmyślonych przejazdów w Barcelonie",
-"Made-up demo rides": "Zmyślone przejazdy demo"
+"{n} trips in Barcelona": "{n} przejazdów w Barcelonie"
 };

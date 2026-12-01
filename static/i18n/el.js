@@ -1158,6 +1158,5 @@ window.EUC_I18N_DICT = {
 "🔒 from route": "🔒 από το δρομολόγιο",
 "Try it": "Δοκιμάστε το",
 "Demo rides": "Διαδρομές επίδειξης",
-"{n} made-up trips in Barcelona": "{n} φανταστικές διαδρομές στη Βαρκελώνη",
-"Made-up demo rides": "Φανταστικές διαδρομές επίδειξης"
+"{n} trips in Barcelona": "{n} διαδρομές στη Βαρκελώνη"
 };

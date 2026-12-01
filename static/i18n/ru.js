@@ -1180,6 +1180,5 @@ window.EUC_I18N_DICT = {
 "None of the {n} loaded trips carry motor current samples (the export's Current column is empty), so speed vs amps can't be analyzed.|one": "Ни в одной из {n} загруженной поездки нет отсчётов тока мотора (столбец Current в экспорте пуст), поэтому зависимость скорости и тока не проанализировать.",
 "Try it": "Попробуйте",
 "Demo rides": "Демо-поездки",
-"{n} made-up trips in Barcelona": "{n} выдуманных поездок по Барселоне",
-"Made-up demo rides": "Выдуманные демо-поездки"
+"{n} trips in Barcelona": "{n} поездок по Барселоне"
 };

@@ -1181,6 +1181,5 @@ window.EUC_I18N_DICT = {
 "{n} trips from the last few days isn't in the archive yet. Open-Meteo's historical data lags about 5 days. Click to try again.|one": "{n} поїздки з останніх кількох днів ще немає в архіві. Історичні дані Open-Meteo відстають приблизно на 5 днів. Клацніть, щоб спробувати знову.",
 "Try it": "Спробуйте",
 "Demo rides": "Демо-поїздки",
-"{n} made-up trips in Barcelona": "{n} вигаданих поїздок Барселоною",
-"Made-up demo rides": "Вигадані демо-поїздки"
+"{n} trips in Barcelona": "{n} поїздок Барселоною"
 };

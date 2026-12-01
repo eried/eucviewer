@@ -1158,6 +1158,5 @@ window.EUC_I18N_DICT = {
 "🔒 from route": "🔒 경로에서",
 "Try it": "체험하기",
 "Demo rides": "데모 주행",
-"{n} made-up trips in Barcelona": "바르셀로나의 가상 주행 {n}건",
-"Made-up demo rides": "가상의 데모 주행"
+"{n} trips in Barcelona": "바르셀로나 주행 {n}건"
 };

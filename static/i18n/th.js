@@ -1158,6 +1158,5 @@ window.EUC_I18N_DICT = {
 "🔒 from route": "🔒 จากเส้นทาง",
 "Try it": "ลองใช้",
 "Demo rides": "ทริปตัวอย่าง",
-"{n} made-up trips in Barcelona": "ทริปสมมติ {n} ทริปในบาร์เซโลนา",
-"Made-up demo rides": "ทริปตัวอย่างสมมติ"
+"{n} trips in Barcelona": "{n} ทริปในบาร์เซโลนา"
 };

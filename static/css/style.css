@@ -454,11 +454,6 @@ body.src-modal-open #upload-box #source-instructions { pointer-events: auto; }
     #demo-files { transform: none; transition: opacity 0.3s linear, visibility 0s 0.3s; }
     #demo-files.shown { transition-delay: 0s; }
 }
-.demo-note {
-    margin: 0.4rem 0 0.2rem;
-    color: #9ab8c0;
-    font-size: 0.76rem;
-}
 
 .recent-files-header {
     display: flex;

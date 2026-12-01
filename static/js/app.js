@@ -1632,7 +1632,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="recent-files-header"><span>${i18n("Try it")}</span></div>
       <button type="button" class="recent-file-load">
         <span class="recent-file-name"><span class="recent-file-nametext">${i18n("Demo rides")}</span></span>
-        <span class="recent-file-meta">${i18n("{n} made-up trips in Barcelona", { n: 35 })}</span>
+        <span class="recent-file-meta">${i18n("{n} trips in Barcelona", { n: 35 })}</span>
       </button>
     `;
     uploadBox.appendChild(demo);
@@ -4539,15 +4539,6 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="summary-row">${i18n("<span>{speed}</span> {unit} top", { speed: UNITS.speed(topSpeed).toFixed(0), unit: UNITS.speedUnit })}</div>
     `;
     header.appendChild(summary);
-    let isDemo = false;
-    try { isDemo = !!localStorage.getItem(DEMO_KEY); } catch (_) {}
-    if (isDemo) {
-      const note = document.createElement("div");
-      note.className = "demo-note";
-      note.textContent = i18n("Made-up demo rides");
-      header.appendChild(note);
-    }
-
     // One row: wheel selector on the left, Forensics on the right.
     // Forensics opens in a new tab (viewer state survives) scoped to the
     // selected wheel; "All wheels" opens the whole history. A library

@@ -1158,6 +1158,5 @@ window.EUC_I18N_DICT = {
 "🔒 from route": "🔒 來自路線",
 "Try it": "試試看",
 "Demo rides": "示範行程",
-"{n} made-up trips in Barcelona": "巴塞隆納的 {n} 趟虛構行程",
-"Made-up demo rides": "虛構的示範行程"
+"{n} trips in Barcelona": "巴塞隆納的 {n} 趟行程"
 };
