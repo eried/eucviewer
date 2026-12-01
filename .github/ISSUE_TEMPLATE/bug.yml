@@ -1,0 +1,26 @@
+name: Something is wrong
+description: A page shows the wrong thing, breaks or misbehaves.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: Map, Trip inspector, Forensics, Overlay Studio
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 131 on Android, Safari on iPhone 15
+  - type: input
+    id: lang
+    attributes:
+      label: Language and units
+      placeholder: Español, km / °C / m

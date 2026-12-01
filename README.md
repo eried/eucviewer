@@ -14,6 +14,15 @@ anyone's server. Your files are parsed in your browser and never leave it.
 Pairs with the [EUC Planet](https://github.com/eried/eucplanet) app, which records
 the logs directly, but exports from DarknessBot or euc.world work too.
 
+| | |
+|---|---|
+| [![Trips on the map](docs/screenshots/map.jpg)](https://eucviewer.ried.no) | [![Trip inspector with 3D terrain](docs/screenshots/inspector.jpg)](https://eucviewer.ried.no) |
+| **Map and library** | **Trip inspector** |
+| [![Wheel forensics](docs/screenshots/forensics.jpg)](https://eucviewer.ried.no) | [![Start screen](docs/screenshots/start.jpg)](https://eucviewer.ried.no) |
+| **Wheel forensics** | **Start screen** |
+
+<sub>Screenshots use made-up demo rides in Barcelona, not anyone's real trips.</sub>
+
 If it's useful to you, a [PayPal donation](https://www.paypal.com/donate/?hosted_button_id=AEB2RPZHNRTKG) keeps it going.
 
 ## Why does this exist?
@@ -48,7 +57,7 @@ renders out an MP4 via WebCodecs. An optional Dragy `.vbo` adds GPS speed.
 
 **Languages and units.** Every page speaks the 30 languages the EUC Planet app ships
 plus English (UK), the same 31 as eucstats, picked from the browser and changeable in
-the map page's cogwheel. Units are three separate switches (`km | mi`,
+the cogwheel on the map and in the inspector. Units are three separate switches (`km | mi`,
 `°C | °F`, `m | ft`), defaulting from the timezone, not the browser language: miles,
 °F and feet in the US, miles with °C and metres in the UK, metric everywhere else. Both
 choices are shared with [eucstats](https://github.com/eried/eucstats) through a cookie

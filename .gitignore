@@ -3,3 +3,7 @@
 # Local sample files — do not commit
 CSV_FORMAT_NOTES.md
 delete_later_sample.csv
+
+# demo trip generator output
+tools/demo/trips/
+tools/demo/demo.dbb
