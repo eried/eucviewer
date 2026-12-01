@@ -445,12 +445,14 @@ body.src-modal-open #upload-box #source-instructions { pointer-events: auto; }
 #demo-files .recent-file-load { width: 100%; }
 #demo-files {
     opacity: 0;
+    visibility: hidden;
     transform: translateY(8px);
-    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.9s;
 }
-#demo-files.shown { opacity: 1; transform: none; }
+#demo-files.shown { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 @media (prefers-reduced-motion: reduce) {
-    #demo-files { transform: none; transition: opacity 0.3s linear; }
+    #demo-files { transform: none; transition: opacity 0.3s linear, visibility 0s 0.3s; }
+    #demo-files.shown { transition-delay: 0s; }
 }
 .demo-note {
     margin: 0.4rem 0 0.2rem;

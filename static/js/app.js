@@ -1692,11 +1692,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const card = recentUi.demo;
     if (recentUi.list.children.length || !isFirstVisit()) { hideDemoCard(); return; }
     if (card.classList.contains("shown") || demoTimer) return;
+    // Its room is kept from the start (invisible), so the centred start
+    // screen does not jump when it fades in.
+    if (progressArea.classList.contains("hidden")) card.classList.remove("hidden");
     demoTimer = setTimeout(() => {
       demoTimer = 0;
       if (demoBusy() || recentUi.list.children.length || !isFirstVisit()) return;
       card.classList.remove("hidden");
-      void card.offsetWidth; // start the fade from the hidden state
       card.classList.add("shown");
     }, Math.max(300, DEMO_DELAY_MS - performance.now()));
   }
@@ -1712,6 +1714,9 @@ document.addEventListener("DOMContentLoaded", function () {
   new MutationObserver(() => {
     if (!document.body.classList.contains("src-modal-open")) renderDemoCard();
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  // Keep the room from the first paint; recents (read from IndexedDB
+  // later) only exist after a real load, which already rules this out.
+  if (isFirstVisit()) recentUi.demo.classList.remove("hidden");
   // Opening the settings counts as using the viewer; a picker or dialog
   // closed without loading anything does not.
   document.addEventListener("click", (e) => {
