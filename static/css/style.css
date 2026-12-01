@@ -59,7 +59,21 @@ body, html {
 }
 #upload-overlay.hidden { display: none; }
 
+/* Faint moving dot grid behind the start screen (start-bg.js). */
+#start-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 4s ease-in;
+}
+#start-bg.on { opacity: 1; }
+
 #upload-box {
+    position: relative;
+    z-index: 1;
     text-align: center;
     color: #e0e0e0;
     max-width: 420px;
@@ -423,9 +437,16 @@ body.src-modal-open #upload-box #source-instructions { pointer-events: auto; }
 }
 #progress-text.error { color: #ffa000; }
 
-#recent-files {
+#recent-files,
+#demo-files {
     margin-top: 1.5rem;
     text-align: left;
+}
+#demo-files .recent-file-load { width: 100%; }
+.demo-note {
+    margin: 0.4rem 0 0.2rem;
+    color: #9ab8c0;
+    font-size: 0.76rem;
 }
 
 .recent-files-header {

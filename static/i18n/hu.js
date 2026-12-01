@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "{v} {unit} visszatáplálás",
 "⚠ mixed wheels": "⚠ vegyes egykerekűek",
 "🔒 from forecast": "🔒 előrejelzésből",
-"🔒 from route": "🔒 útvonalból"
+"🔒 from route": "🔒 útvonalból",
+"Try it": "Próbálja ki",
+"Demo rides": "Bemutató utak",
+"{n} made-up trips in Barcelona": "{n} kitalált út Barcelonában",
+"Made-up demo rides": "Kitalált bemutató utak"
 };

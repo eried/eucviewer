@@ -99,6 +99,14 @@ to mirroring into that repo, ignore them.)
   location cluster at daily resolution, cached in the `weatherCache` IDB store. Range can be
   temperature-normalized to 20 °C via a Theil–Sen fit of range vs ambient.
 
+- First visit: the start screen shows a "Try it" card (`#demo-files`) that loads
+  `static/demo/demo.dbb`, 35 made-up Barcelona rides made by `tools/demo/simulate.py`. It shows
+  only while localStorage is empty (apart from the demo's own flag) and no `euc_units`/`euc_lang`
+  cookie exists, so any setting, upload, Dropbox use or click on the start screen controls
+  (`eucviewer-seen`) retires it for good. The demo never goes into recents; `eucviewer-demo`
+  marks a demo session so the panel says the rides are made up. `start-bg.js` draws the faint
+  moving dot grid behind the start screen, 2.5 s after load, paused while hidden.
+
 ## Storage keys (must match between app.js and inspector.js)
 
 - IndexedDB database: `eucplanet-trip-viewer` (version 3)

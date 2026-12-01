@@ -1178,5 +1178,9 @@ window.EUC_I18N_DICT = {
 "None of the {n} loaded trips carry motor current or power samples (the export's Current/Power columns are empty), so drive vs regen can't be split. If your wheel reports amps, check the logger app's export settings.|one": "Жодна з {n} завантаженої поїздки не містить відліків струму чи потужності мотора (стовпці Current/Power в експорті порожні), тож розділити тягу й рекуперацію не можна. Якщо ваше колесо передає ампери, перевірте налаштування експорту в застосунку-реєстраторі.",
 "None of the {n} loaded trips carry motor current samples (the export's Current column is empty), so speed vs amps can't be analyzed.|one": "Жодна з {n} завантаженої поїздки не містить відліків струму мотора (стовпець Current в експорті порожній), тож проаналізувати залежність амперів від швидкості не можна.",
 "{n} recent trips not in the archive yet|one": "{n} нещодавньої поїздки ще немає в архіві",
-"{n} trips from the last few days isn't in the archive yet. Open-Meteo's historical data lags about 5 days. Click to try again.|one": "{n} поїздки з останніх кількох днів ще немає в архіві. Історичні дані Open-Meteo відстають приблизно на 5 днів. Клацніть, щоб спробувати знову."
+"{n} trips from the last few days isn't in the archive yet. Open-Meteo's historical data lags about 5 days. Click to try again.|one": "{n} поїздки з останніх кількох днів ще немає в архіві. Історичні дані Open-Meteo відстають приблизно на 5 днів. Клацніть, щоб спробувати знову.",
+"Try it": "Спробуйте",
+"Demo rides": "Демо-поїздки",
+"{n} made-up trips in Barcelona": "{n} вигаданих поїздок Барселоною",
+"Made-up demo rides": "Вигадані демо-поїздки"
 };

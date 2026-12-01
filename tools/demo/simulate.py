@@ -135,6 +135,6 @@ soc['A'] = 0.97
 name, km, soc['A'] = ride('tibidabo', 'A', last, soc['A'], 13.5)
 plan.append((name, 'tibidabo', 'A', round(km, 1), round(soc['A'] * 100)))
 for p in plan: print(*p)
-with zipfile.ZipFile(os.path.join(HERE, 'demo.dbb'), 'w', zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(os.path.join(HERE, '..', '..', 'static', 'demo', 'demo.dbb'), 'w', zipfile.ZIP_DEFLATED) as z:
     for name, *_ in plan: z.write(os.path.join(OUT, name), name)
 print(len(plan), 'trips')

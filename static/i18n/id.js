@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "{v} {unit} regen",
 "⚠ mixed wheels": "⚠ EUC campuran",
 "🔒 from forecast": "🔒 dari prakiraan",
-"🔒 from route": "🔒 dari rute"
+"🔒 from route": "🔒 dari rute",
+"Try it": "Coba",
+"Demo rides": "Perjalanan demo",
+"{n} made-up trips in Barcelona": "{n} perjalanan rekaan di Barcelona",
+"Made-up demo rides": "Perjalanan demo rekaan"
 };

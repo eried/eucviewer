@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "{v} {unit} regen",
 "⚠ mixed wheels": "⚠ sekalaisia yksipyöräisiä",
 "🔒 from forecast": "🔒 ennusteesta",
-"🔒 from route": "🔒 reitistä"
+"🔒 from route": "🔒 reitistä",
+"Try it": "Kokeile",
+"Demo rides": "Esittelyajot",
+"{n} made-up trips in Barcelona": "{n} keksittyä ajoa Barcelonassa",
+"Made-up demo rides": "Keksityt esittelyajot"
 };

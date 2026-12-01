@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "回充 {v} {unit}",
 "⚠ mixed wheels": "⚠ 混合了多台獨輪車",
 "🔒 from forecast": "🔒 來自預報",
-"🔒 from route": "🔒 來自路線"
+"🔒 from route": "🔒 來自路線",
+"Try it": "試試看",
+"Demo rides": "示範行程",
+"{n} made-up trips in Barcelona": "巴塞隆納的 {n} 趟虛構行程",
+"Made-up demo rides": "虛構的示範行程"
 };

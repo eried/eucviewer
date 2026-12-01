@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "{v} {unit} рекуперация",
 "⚠ mixed wheels": "⚠ смесени моноколела",
 "🔒 from forecast": "🔒 от прогнозата",
-"🔒 from route": "🔒 от маршрута"
+"🔒 from route": "🔒 от маршрута",
+"Try it": "Пробвайте",
+"Demo rides": "Демо пътувания",
+"{n} made-up trips in Barcelona": "{n} измислени пътувания в Барселона",
+"Made-up demo rides": "Измислени демо пътувания"
 };

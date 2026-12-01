@@ -1195,5 +1195,9 @@ window.EUC_I18N_DICT = {
 "{n} trips · {corners} corners · {brakes} hard brakes · {launches} launches · GPS-estimated|many": "{n} de curse · {corners} viraje · {brakes} frânări bruște · {launches} demaraje · estimat din GPS",
 "{n} trips · {corners} corners · {brakes} hard brakes · {launches} launches · IMU|many": "{n} de curse · {corners} viraje · {brakes} frânări bruște · {launches} demaraje · IMU",
 "{n} trips · {regen} Wh recovered of {drive} Wh drawn|many": "{n} de curse · {regen} Wh recuperați din {drive} Wh consumați",
-"{n} trips · {samples} comparable samples · {spikes} spikes|many": "{n} de curse · {samples} eșantioane comparabile · {spikes} vârfuri"
+"{n} trips · {samples} comparable samples · {spikes} spikes|many": "{n} de curse · {samples} eșantioane comparabile · {spikes} vârfuri",
+"Try it": "Încercați",
+"Demo rides": "Curse demo",
+"{n} made-up trips in Barcelona": "{n} de curse inventate în Barcelona",
+"Made-up demo rides": "Curse demo inventate"
 };

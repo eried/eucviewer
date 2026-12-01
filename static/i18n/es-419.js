@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "{v} {unit} regen",
 "⚠ mixed wheels": "⚠ ruedas mezcladas",
 "🔒 from forecast": "🔒 del pronóstico",
-"🔒 from route": "🔒 de la ruta"
+"🔒 from route": "🔒 de la ruta",
+"Try it": "Pruébalo",
+"Demo rides": "Viajes de demostración",
+"{n} made-up trips in Barcelona": "{n} viajes inventados en Barcelona",
+"Made-up demo rides": "Viajes de demostración inventados"
 };

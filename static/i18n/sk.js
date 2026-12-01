@@ -1186,5 +1186,9 @@ window.EUC_I18N_DICT = {
 "{summary} · {n} undated skipped|few": "{summary} · {n} bez dátumu preskočené",
 "Trip loaded: {name} (+{n} more ignored)|few": "Jazda načítaná: {name} (+{n} ďalšie ignorované)",
 "Add weather for {n} more|few": "Pridať počasie pre ďalšie {n}",
-"Re-upload all {n}|few": "Nahrať znova všetky {n}"
+"Re-upload all {n}|few": "Nahrať znova všetky {n}",
+"Try it": "Vyskúšajte",
+"Demo rides": "Ukážkové jazdy",
+"{n} made-up trips in Barcelona": "{n} vymyslených jázd v Barcelone",
+"Made-up demo rides": "Vymyslené ukážkové jazdy"
 };

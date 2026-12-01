@@ -6,4 +6,3 @@ delete_later_sample.csv
 
 # demo trip generator output
 tools/demo/trips/
-tools/demo/demo.dbb

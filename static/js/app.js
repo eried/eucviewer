@@ -1502,6 +1502,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const hint = document.getElementById("upload-hint");
       if (hint) hint.classList.add("hidden");
       if (recentUi && recentUi.section) recentUi.section.classList.add("hidden");
+      if (recentUi && recentUi.demo) recentUi.demo.classList.add("hidden");
       progressArea.classList.remove("hidden");
       // Only zero the bar when there's no upstream pre-fetch already
       // showing partial progress; otherwise resume from progressStart.
@@ -1534,6 +1535,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (recentUi && recentUi.section && recentUi.list.children.length) {
             recentUi.section.classList.remove("hidden");
           }
+          renderDemoCard();
         }
         return;
       }
@@ -1557,10 +1559,15 @@ document.addEventListener("DOMContentLoaded", function () {
       // look like the parser hung at "trip N of N"; for 100+ trips the
       // synchronous JSON.stringify + IDB put can take several seconds.
       setProgressMarquee(i18n("Almost ready, finishing up…"));
+      // The demo is kept out of recents and never counts as having used
+      // the viewer; anything real retires the demo card for good.
+      if (opts.demo) demoFlag(DEMO_KEY, "1");
+      else { demoFlag(DEMO_KEY, null); demoFlag(SEEN_KEY, "1"); }
       loadTracks(append ? [...allTracks, ...parsedTracks] : parsedTracks);
       saveTracks(allTracks);
       const recentSource = pendingSource;
       pendingSource = null;
+      if (opts.demo) { clearProgressMarquee(); return; }
       saveRecentFile(file.name, parsedTracks, recentSource)
         .then(() => clearProgressMarquee())
         .catch((err) => {
@@ -1577,6 +1584,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (recentUi && recentUi.section && recentUi.list.children.length) {
           recentUi.section.classList.remove("hidden");
         }
+        renderDemoCard();
       }
     }
   }
@@ -1615,12 +1623,76 @@ document.addEventListener("DOMContentLoaded", function () {
       uploadLabel.classList.remove("hidden");
     });
 
+    // First visit only: a card in the slot recent files take later, opening
+    // made-up rides so there is something to look at without an export.
+    const demo = document.createElement("section");
+    demo.id = "demo-files";
+    demo.className = "hidden";
+    demo.innerHTML = `
+      <div class="recent-files-header"><span>${i18n("Try it")}</span></div>
+      <button type="button" class="recent-file-load">
+        <span class="recent-file-name"><span class="recent-file-nametext">${i18n("Demo rides")}</span></span>
+        <span class="recent-file-meta">${i18n("{n} made-up trips in Barcelona", { n: 35 })}</span>
+      </button>
+    `;
+    uploadBox.appendChild(demo);
+    demo.querySelector("button").addEventListener("click", loadDemo);
+
     return {
       section,
+      demo,
       list: section.querySelector(".recent-files-list"),
       empty: section.querySelector(".recent-files-empty"),
       clearBtn,
     };
+  }
+
+  // Anything the visitor has done here or on eucstats leaves a trace in
+  // storage; the demo card is only for a browser with none of it.
+  const DEMO_KEY = "eucviewer-demo";
+  const SEEN_KEY = "eucviewer-seen";
+  function demoFlag(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (_) {}
+  }
+  function isFirstVisit() {
+    try {
+      if (/(^|;\s*)euc_(units|lang)=/.test(document.cookie)) return false;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k === DEMO_KEY) continue;
+        if (k === "dbb_tracks" && localStorage.getItem(DEMO_KEY)) continue;
+        return false;
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+  function renderDemoCard() {
+    if (!recentUi || !recentUi.demo) return;
+    const show = !recentUi.list.children.length && isFirstVisit() && progressArea.classList.contains("hidden");
+    recentUi.demo.classList.toggle("hidden", !show);
+  }
+  // Doing anything on the start screen besides the demo counts as using it.
+  document.addEventListener("click", (e) => {
+    const hit = e.target.closest && e.target.closest("#upload-label, .hint-source, #map-controls, #dropbox-split");
+    if (hit) demoFlag(SEEN_KEY, "1");
+  }, true);
+  async function loadDemo() {
+    recentUi.demo.classList.add("hidden");
+    try {
+      const res = await fetch("static/demo/demo.dbb?v=1");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const blob = await res.blob();
+      await handleFile(new File([blob], "demo.dbb"), { demo: true });
+    } catch (e) {
+      progressArea.classList.remove("hidden");
+      progressText.classList.add("error");
+      progressText.textContent = i18n("Error: {msg}", { msg: e.message });
+    }
   }
 
   function parseFileLocally(worker, file, onMessage) {
@@ -1850,6 +1922,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (recentUi && recentUi.section && recentUi.list.children.length) {
           recentUi.section.classList.remove("hidden");
         }
+        renderDemoCard();
         return;
       }
       // Edits from here belong to the row that was just opened, so they
@@ -1885,9 +1958,11 @@ document.addEventListener("DOMContentLoaded", function () {
         recentUi.list.classList.add("hidden");
         recentUi.empty.classList.add("hidden");
         recentUi.clearBtn.disabled = true;
+        renderDemoCard();
         return;
       }
 
+      recentUi.demo.classList.add("hidden");
       recentUi.section.classList.remove("hidden");
       recentUi.empty.classList.add("hidden");
       recentUi.list.classList.remove("hidden");
@@ -4423,6 +4498,14 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="summary-row">${i18n("<span>{speed}</span> {unit} top", { speed: UNITS.speed(topSpeed).toFixed(0), unit: UNITS.speedUnit })}</div>
     `;
     header.appendChild(summary);
+    let isDemo = false;
+    try { isDemo = !!localStorage.getItem(DEMO_KEY); } catch (_) {}
+    if (isDemo) {
+      const note = document.createElement("div");
+      note.className = "demo-note";
+      note.textContent = i18n("Made-up demo rides");
+      header.appendChild(note);
+    }
 
     // One row: wheel selector on the left, Forensics on the right.
     // Forensics opens in a new tab (viewer state survives) scoped to the
@@ -6335,6 +6418,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const hint = document.getElementById("upload-hint");
     if (hint) hint.classList.add("hidden");
     if (recentUi && recentUi.section) recentUi.section.classList.add("hidden");
+    if (recentUi && recentUi.demo) recentUi.demo.classList.add("hidden");
     progressArea.classList.remove("hidden");
     progressText.classList.remove("error");
     progressText.textContent = i18n("Fetching trip…");
@@ -6392,6 +6476,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (recentUi && recentUi.section && recentUi.list.children.length) {
         recentUi.section.classList.remove("hidden");
       }
+      renderDemoCard();
     }
   }
 

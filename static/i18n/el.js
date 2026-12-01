@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "{v} {unit} ανάκτηση",
 "⚠ mixed wheels": "⚠ ανάμεικτα μονότροχα",
 "🔒 from forecast": "🔒 από την πρόγνωση",
-"🔒 from route": "🔒 από το δρομολόγιο"
+"🔒 from route": "🔒 από το δρομολόγιο",
+"Try it": "Δοκιμάστε το",
+"Demo rides": "Διαδρομές επίδειξης",
+"{n} made-up trips in Barcelona": "{n} φανταστικές διαδρομές στη Βαρκελώνη",
+"Made-up demo rides": "Φανταστικές διαδρομές επίδειξης"
 };

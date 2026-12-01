@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "รีเจน {v} {unit}",
 "⚠ mixed wheels": "⚠ ล้อปนกัน",
 "🔒 from forecast": "🔒 จากพยากรณ์",
-"🔒 from route": "🔒 จากเส้นทาง"
+"🔒 from route": "🔒 จากเส้นทาง",
+"Try it": "ลองใช้",
+"Demo rides": "ทริปตัวอย่าง",
+"{n} made-up trips in Barcelona": "ทริปสมมติ {n} ทริปในบาร์เซโลนา",
+"Made-up demo rides": "ทริปตัวอย่างสมมติ"
 };

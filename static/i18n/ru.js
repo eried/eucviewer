@@ -1177,5 +1177,9 @@ window.EUC_I18N_DICT = {
 "{shown} displayed of {n} trips|one": "Показано {shown} из {n} поездки",
 "Plan a ride with the range model fitted from {n} of your rides.|one": "Планируйте поездку по модели запаса хода, подобранной по {n} вашей поездке.",
 "None of the {n} loaded trips carry motor current or power samples (the export's Current/Power columns are empty), so drive vs regen can't be split. If your wheel reports amps, check the logger app's export settings.|one": "Ни в одной из {n} загруженной поездки нет отсчётов тока или мощности мотора (столбцы Current/Power в экспорте пусты), поэтому тягу и рекуперацию не разделить. Если ваше колесо передаёт амперы, проверьте настройки экспорта в приложении записи.",
-"None of the {n} loaded trips carry motor current samples (the export's Current column is empty), so speed vs amps can't be analyzed.|one": "Ни в одной из {n} загруженной поездки нет отсчётов тока мотора (столбец Current в экспорте пуст), поэтому зависимость скорости и тока не проанализировать."
+"None of the {n} loaded trips carry motor current samples (the export's Current column is empty), so speed vs amps can't be analyzed.|one": "Ни в одной из {n} загруженной поездки нет отсчётов тока мотора (столбец Current в экспорте пуст), поэтому зависимость скорости и тока не проанализировать.",
+"Try it": "Попробуйте",
+"Demo rides": "Демо-поездки",
+"{n} made-up trips in Barcelona": "{n} выдуманных поездок по Барселоне",
+"Made-up demo rides": "Выдуманные демо-поездки"
 };

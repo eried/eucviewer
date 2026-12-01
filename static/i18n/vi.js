@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "tái sinh {v} {unit}",
 "⚠ mixed wheels": "⚠ lẫn nhiều xe",
 "🔒 from forecast": "🔒 từ dự báo",
-"🔒 from route": "🔒 từ tuyến đường"
+"🔒 from route": "🔒 từ tuyến đường",
+"Try it": "Dùng thử",
+"Demo rides": "Chuyến đi mẫu",
+"{n} made-up trips in Barcelona": "{n} chuyến đi giả lập ở Barcelona",
+"Made-up demo rides": "Chuyến đi mẫu giả lập"
 };

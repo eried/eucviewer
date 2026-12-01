@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "回生 {v} {unit}",
 "⚠ mixed wheels": "⚠ 複数ホイール混在",
 "🔒 from forecast": "🔒 予報から",
-"🔒 from route": "🔒 ルートから"
+"🔒 from route": "🔒 ルートから",
+"Try it": "試してみる",
+"Demo rides": "デモ走行",
+"{n} made-up trips in Barcelona": "バルセロナの架空の走行 {n} 件",
+"Made-up demo rides": "架空のデモ走行"
 };

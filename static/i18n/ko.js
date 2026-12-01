@@ -1155,5 +1155,9 @@ window.EUC_I18N_DICT = {
 "{v} {unit} regen": "회생 {v} {unit}",
 "⚠ mixed wheels": "⚠ 여러 휠 섞임",
 "🔒 from forecast": "🔒 예보에서",
-"🔒 from route": "🔒 경로에서"
+"🔒 from route": "🔒 경로에서",
+"Try it": "체험하기",
+"Demo rides": "데모 주행",
+"{n} made-up trips in Barcelona": "바르셀로나의 가상 주행 {n}건",
+"Made-up demo rides": "가상의 데모 주행"
 };
