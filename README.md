@@ -12,7 +12,8 @@ map with terrain, playback, and charts, all client-side. No backend, no upload t
 anyone's server. Your files are parsed in your browser and never leave it.
 
 Pairs with the [EUC Planet](https://github.com/eried/eucplanet) app, which records
-the logs directly, but exports from DarknessBot or euc.world work too.
+the logs directly, but exports from DarknessBot or euc.world work too. Nothing to open
+yet? A first visit offers demo rides to click through.
 
 | | |
 |---|---|
@@ -91,10 +92,14 @@ static/
   js/source-hints.js       Upload-screen "how to export from DarknessBot / euc.world"
   js/video-editor.js       Video studio (WebCodecs render, mp4-muxer)
   js/euc-game.js           Minigame on the load screen (hold the logo, or #skills)
+  js/start-bg.js           The start screen's faint moving dot background
+  demo/demo.dbb            Demo rides offered on a first visit (made by tools/demo)
   i18n/<code>.js           One dictionary per language; only the one in use is fetched
   i18n/keys.json           Every English string, as collected by the tool below
 tools/i18n_extract.py      Collects the strings and checks every dictionary
 tools/parity_check.js      Holds languages, units and cookies to the rules shared with eucstats and the app
+tools/demo/                Builds the demo rides: bike routes and elevation, simulated telemetry
+docs/screenshots/          README screenshots, taken with the demo rides
 serve.cmd                  python -m http.server 8000
 ```
 
@@ -117,6 +122,8 @@ No build step. Commit and push; GitHub Pages serves `main` from the root.
     `"{lat}|{lon}"` rounded to 0.1°
 - **localStorage** `dbb_tracks`, fallback for small datasets (silently fails over quota)
 - **localStorage** `eucviewer-units` and `eucviewer-lang`, the cogwheel's choices
+- **localStorage** `eucviewer-seen` once the viewer has been used (the demo card stops
+  showing) and `eucviewer-demo` while the demo rides are loaded
 - **Cookies** `euc_units` (e.g. `mi-c-m`) and `euc_lang` (e.g. `pt-BR`) on `ried.no`,
   the same two choices where eucstats can read them. The viewer sets no other cookie of its own.
 
@@ -171,3 +178,8 @@ static markup. After adding or changing a string, run `python tools/i18n_extract
 It rewrites `static/i18n/keys.json` and lists what each dictionary is missing, along
 with any placeholder or tag a translation dropped. To fix a translation, edit the
 value in `static/i18n/<code>.js` and bump `DICT_VERSION` in `static/js/i18n.js`.
+
+Russian, Ukrainian, Polish, Czech, Slovak and Romanian change the noun with the number
+(1 поездка, 2 поездки, 5 поездок). Those dictionaries can add `"<key>|one"`, `"<key>|few"`
+or `"<key>|many"` next to a key with `{n}`, and the right one is picked by the same rules
+eucstats uses.
