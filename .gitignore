@@ -6,3 +6,4 @@ delete_later_sample.csv
 
 # demo trip generator output
 tools/demo/trips/
+__pycache__/
