@@ -8,6 +8,9 @@
   const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   // The motion is slow, so 10 frames a second reads the same as 30.
   const GAP = 22, LEVELS = 10, FRAME_MS = 1000 / 10;
+  // After a minute on screen it holds still: nobody watches it that long, and
+  // a phone left on the start screen should not keep working.
+  const MAX_FRAMES = 60 * 1000 / FRAME_MS;
   // Phones draw at 1x: the dots are too faint for sharper pixels to show.
   const coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
 
@@ -18,7 +21,7 @@
     overlay.insertBefore(canvas, overlay.firstChild);
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    let w = 0, h = 0, dpr = 1, dots = [], raf = 0;
+    let w = 0, h = 0, dpr = 1, dots = [], raf = 0, frames = 0;
     let cols = 0, rows = 0, ox = 0, oy = 0, field = null, fctx = null, img = null, mask = null;
 
     // Each frame works out one brightness per dot in a tiny image, one pixel
@@ -82,8 +85,8 @@
     // times a second, so it sleeps between frames and asks for just one.
     function tick(t) {
       raf = 0;
-      if (!visible()) return;
-      draw(t);
+      if (!visible() || frames >= MAX_FRAMES) return;
+      draw(t); frames++;
       raf = setTimeout(() => { raf = requestAnimationFrame(tick); }, FRAME_MS - 5);
     }
     function wake() {
@@ -102,7 +105,7 @@
     });
     document.addEventListener("visibilitychange", wake);
     // The start screen comes and goes by class; pick up again when it returns.
-    new MutationObserver(() => { if (visible()) { layout(); wake(); } })
+    new MutationObserver(() => { if (visible()) { frames = 0; layout(); wake(); } })
       .observe(overlay, { attributes: true, attributeFilter: ["class"] });
   }
 
