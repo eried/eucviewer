@@ -1,4 +1,4 @@
-# EUC Planet Trip Viewer
+# EUC Trip Viewer
 
 [![License: MIT](https://img.shields.io/github/license/eried/eucviewer)](LICENSE)
 [![EUC Viewer](https://img.shields.io/badge/Web-EUC_Viewer-39d98a)](https://eucviewer.ried.no)
