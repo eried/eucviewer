@@ -7,7 +7,7 @@
 [![Telegram](https://img.shields.io/badge/Telegram-EUCPlanetApp-26A5E4?logo=telegram&logoColor=white)](https://t.me/EUCPlanetApp)
 [![Donate](https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=AEB2RPZHNRTKG)
 
-Drag-and-drop web viewer for trip logs: a 3D map, playback, and charts. No backend, no uploads. Your files, in your browser.
+Drag-and-drop web viewer for trip logs: a 3D map, playback, and charts. No backend, no uploads. Your files, in your browser. I want **MY OWN** rides without cloud, or a montly subscription
 
 Works best with [EUC Planet](https://github.com/eried/eucplanet)
 
@@ -17,10 +17,6 @@ Works best with [EUC Planet](https://github.com/eried/eucplanet)
 | **Map and library** | **Trip inspector** |
 | [![Wheel forensics](docs/screenshots/forensics.jpg)](https://eucviewer.ried.no) | [![Start screen](docs/screenshots/start.jpg)](https://eucviewer.ried.no) |
 | **Wheel forensics** | **Start screen** |
-
-## Why?
-
-I want my own rides without cloud, or a montly subscription
 
 ## Features
 
